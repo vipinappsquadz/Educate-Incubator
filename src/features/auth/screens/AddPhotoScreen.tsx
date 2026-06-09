@@ -9,10 +9,18 @@ import { AppImages } from '../../../assets/images/index';
 import { Colors } from '../../../app/constants/colors';
 import { FONT_FAMILY } from '../../../app/constants/typography';
 import { useMediaPicker } from '../../../shared/hooks/useMediaPicker';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { AuthStackParamList } from '../../../app/navigation/types';
+import { ROUTES } from '../../../app/navigation/routes';
 
-const AddPhotoScreen = () => {
+type NavigationProps = NativeStackScreenProps<
+  AuthStackParamList,
+  'AddPhotoScreen'
+>;
+
+const AddPhotoScreen = ({ navigation }: NavigationProps) => {
   const { media, selectImages } = useMediaPicker();
-  console.log('ddddd', media?.[0]?.path);
+
   return (
     <View style={globalStyles.screenContainer}>
       <ArrowBack onPress={() => {}} />
@@ -43,7 +51,12 @@ already have.`}
       </View>
       <View style={globalStyles.btndivider} />
       <View style={globalStyles.buttonContainer}>
-        <AppButton title="Continue" onPress={() => {}} />
+        <AppButton
+          title="Continue"
+          onPress={() => {
+            navigation.navigate(ROUTES.ALLOW_FACEID);
+          }}
+        />
       </View>
     </View>
   );

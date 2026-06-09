@@ -1,14 +1,14 @@
 import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 
-const MainNavigator = () => {
+const Investor = () => {
   return (
     <View>
-      <Text>MainNavigator</Text>
+      <Text>Investor</Text>
     </View>
   )
 }
 
-export default MainNavigator
+export default Investor
 
 const styles = StyleSheet.create({})

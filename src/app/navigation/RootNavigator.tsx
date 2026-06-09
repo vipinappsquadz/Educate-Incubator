@@ -15,21 +15,13 @@ const RootNavigator = () => {
         initialRouteName="Splash"
         screenOptions={{
           headerShown: false,
-        }}>
-        <Stack.Screen
-          name="Splash"
-          component={SplashScreen}
-        />
+        }}
+      >
+        <Stack.Screen name="Splash" component={SplashScreen} />
 
-        <Stack.Screen
-          name="Auth"
-          component={AuthNavigator}
-        />
+        <Stack.Screen name="Auth" component={AuthNavigator} />
 
-        <Stack.Screen
-          name="MainTabs"
-          component={MainTabs}
-        />
+        <Stack.Screen name="MainTabs" component={MainTabs} />
       </Stack.Navigator>
     </NavigationContainer>
   );

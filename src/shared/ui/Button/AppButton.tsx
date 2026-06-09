@@ -21,6 +21,8 @@ type Props = {
   textStyle?: TextStyle;
   backgroundColor?: string;
   textColor?: string;
+  border?: boolean;
+  bordercolor?:string;
 };
 
 const AppButton = ({
@@ -32,6 +34,8 @@ const AppButton = ({
   textStyle,
   backgroundColor = Colors.btnBackground,
   textColor = Colors.appBackground,
+  border = false,
+  bordercolor='#fff'
 }: Props) => {
   return (
     <TouchableOpacity
@@ -43,6 +47,8 @@ const AppButton = ({
         {
           backgroundColor,
           opacity: disabled ? 0.6 : 1,
+          borderWidth: border ? 1 : 0,
+          borderColor:border?bordercolor:"#fff"
         },
         style,
       ]}

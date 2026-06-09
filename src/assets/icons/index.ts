@@ -14,3 +14,5 @@ export { default as BusinessOwner } from './AuthIcons/BusinessOwner.svg';
 export { default as Advisor } from './AuthIcons/Advisor.svg';
 export { default as Investor } from './AuthIcons/Investor.svg';
 export { default as Partner } from './AuthIcons/Partner.svg';
+
+export { default as FaceId } from './AuthIcons/FaceId.svg';

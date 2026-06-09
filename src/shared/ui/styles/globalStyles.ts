@@ -29,4 +29,9 @@ export const globalStyles = StyleSheet.create({
     backgroundColor:Colors.placeholder,
     height:hp(.05)
   },
+  center:{
+    flex:1,
+    justifyContent:"center",
+    alignItems:"center"
+  }
 });

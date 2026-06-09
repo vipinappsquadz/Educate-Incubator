@@ -12,6 +12,8 @@ import DetailsScreen from '../../features/auth/screens/DetailsScreen';
 import SelectRoleScreen from '../../features/auth/screens/SelectRoleScreen';
 import LocationScreen from '../../features/auth/screens/LocationScreen';
 import AddPhotoScreen from '../../features/auth/screens/AddPhotoScreen';
+import AllowFaceId from '../../features/auth/screens/AllowFaceId';
+import BusinessDetails from '../../features/auth/screens/BusinessDetails';
 
 const Stack = createNativeStackNavigator<AuthStackParamList>();
 
@@ -31,6 +33,11 @@ const AuthNavigator = () => {
       <Stack.Screen name={ROUTES.SELECT_ROLE} component={SelectRoleScreen} />
       <Stack.Screen name={ROUTES.LOCATION_SCREEN} component={LocationScreen} />
       <Stack.Screen name={ROUTES.ADD_PHOTO_SCREEN} component={AddPhotoScreen} />
+      <Stack.Screen name={ROUTES.ALLOW_FACEID} component={AllowFaceId} />
+      <Stack.Screen
+        name={ROUTES.BUSINESS_DETAILS}
+        component={BusinessDetails}
+      />
     </Stack.Navigator>
   );
 };

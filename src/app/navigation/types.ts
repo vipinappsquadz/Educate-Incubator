@@ -12,6 +12,8 @@ export type AuthStackParamList = {
   SelectRoleScreen:undefined;
   LocationScreen:undefined;
   AddPhotoScreen:undefined;
+  AllowFaceId:undefined;
+  BusinessDetails:undefined;
 };
 
 export type HomeStackParamList = {

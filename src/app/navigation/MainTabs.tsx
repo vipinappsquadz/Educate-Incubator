@@ -11,7 +11,8 @@ const MainTabs = () => {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-      }}>
+      }}
+    >
       <Tab.Screen
         name="HomeStack"
         component={HomeStack}

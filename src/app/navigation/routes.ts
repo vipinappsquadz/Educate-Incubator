@@ -17,5 +17,7 @@ export const ROUTES = {
   DETAILS_SCREEN:'DetailsScreen',
   SELECT_ROLE:'SelectRoleScreen',
   LOCATION_SCREEN:'LocationScreen',
-  ADD_PHOTO_SCREEN:'AddPhotoScreen'
+  ADD_PHOTO_SCREEN:'AddPhotoScreen',
+  ALLOW_FACEID:'AllowFaceId',
+  BUSINESS_DETAILS:'BusinessDetails'
 } as const;
