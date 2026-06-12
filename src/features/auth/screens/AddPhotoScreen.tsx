@@ -23,7 +23,7 @@ const AddPhotoScreen = ({ navigation }: NavigationProps) => {
 
   return (
     <View style={globalStyles.screenContainer}>
-      <ArrowBack onPress={() => {}} />
+      <ArrowBack onPress={() => navigation.goBack()} />
       <AuthHeader
         title="Add Your Photo"
         subtitle={`Create your account with your email or log in if

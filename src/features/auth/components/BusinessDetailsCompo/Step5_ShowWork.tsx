@@ -1,93 +1,44 @@
 // steps/Step5_ShowWork.tsx
-import { StyleSheet, View, Text, TouchableOpacity, TextInput } from 'react-native';
-import React from 'react';
+import { StyleSheet, View } from 'react-native';
+import React, { useState } from 'react';
 import { StepProps } from '../../types/business.types';
+import AuthHeader from '../../../../shared/components/AppHeader/AuthHeader';
+import RadioLineSelection from './RadioLineSelection';
+import { globalStyles } from '../../../../shared/ui/styles/globalStyles';
+import { hp } from '../../../../shared/utils/responsive';
 
 const Step5_ShowWork: React.FC<StepProps> = ({ data, onChange }) => {
+  const [selectedOption, setSelectedOption] = useState<string>(data.projectStage || '');
+
   const options = [
-    'Working prototype',
-    'MVP ready',
-    'Market research done',
-    'Initial users acquired',
-    'Just an idea',
-    'Already generating revenue'
+    { id: 'Location', label: 'They Come To My Location' },
+    { id: 'Deliver', label: 'I Deliver To Them' },
+    { id: 'WhatsApp', label: 'Through WhatsApp' },
+    { id: 'Mouth', label: 'Word Of Mouth' },
+    { id: 'Social', label: 'Social Media' },
+    { id: 'Online', label: 'Online / Website' }
   ];
 
+  const handleSelect = (optionId: string, optionLabel: string) => {
+    setSelectedOption(optionId);
+    onChange({ projectStage: optionLabel });
+  };
+
   return (
-    <View>
-      <Text style={styles.title}>Show your progress 🏗️</Text>
-      <Text style={styles.subtitle}>What stage is your project at?</Text>
-      
-      {options.map((option) => (
-        <TouchableOpacity
-          key={option}
-          style={[styles.option, data.projectStage === option && styles.selectedOption]}
-          onPress={() => onChange({ projectStage: option })}
-        >
-          <Text style={[styles.optionText, data.projectStage === option && styles.selectedOptionText]}>
-            {option}
-          </Text>
-        </TouchableOpacity>
-      ))}
-      
-      <Text style={styles.label}>Portfolio/Work link (optional):</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="https://..."
-        value={data.portfolioLink}
-        onChangeText={(text) => onChange({ portfolioLink: text })}
-        placeholderTextColor="#999"
+    <View style={globalStyles.container}>
+      {/* <AuthHeader
+        title='How Do Customers Find You?'
+        subtitle='Tell us how people buy from you'
+      /> */}
+
+      <RadioLineSelection
+        options={options}
+        selectedValue={selectedOption}
+        onSelect={handleSelect}
+        containerStyle={{marginTop: -hp(1),}}
       />
     </View>
   );
 };
 
 export default Step5_ShowWork;
-
-const styles = StyleSheet.create({
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 10,
-    color: '#333',
-  },
-  subtitle: {
-    fontSize: 16,
-    color: '#666',
-    marginBottom: 30,
-  },
-  option: {
-    padding: 16,
-    borderWidth: 1,
-    borderColor: '#ddd',
-    borderRadius: 12,
-    marginBottom: 12,
-    backgroundColor: '#fff',
-  },
-  selectedOption: {
-    backgroundColor: '#E8F5E9',
-    borderColor: '#4CAF50',
-  },
-  optionText: {
-    fontSize: 16,
-  },
-  selectedOptionText: {
-    color: '#4CAF50',
-    fontWeight: '600',
-  },
-  label: {
-    fontSize: 14,
-    fontWeight: '600',
-    marginBottom: 8,
-    marginTop: 20,
-    color: '#555',
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: '#ddd',
-    borderRadius: 12,
-    padding: 15,
-    fontSize: 16,
-    backgroundColor: '#f9f9f9',
-  },
-});

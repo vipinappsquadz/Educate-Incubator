@@ -60,7 +60,8 @@ btnBackground:'#0F2A3E',
 subtitle2:'#667479',
 arrowBack:'#F2F3F4',
 primary:'#006A94',
-placeholder2:'#A1A6B0'
+placeholder2:'#A1A6B0',
+lightgrey:"#F8F8F8"
 
 } as const;
 

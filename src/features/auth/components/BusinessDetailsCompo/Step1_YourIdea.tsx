@@ -21,103 +21,135 @@ import {
   HardHat,
   Palette,
   Users,
-  Plus,
 } from 'lucide-react-native';
-import { hp,wp } from '../../../../shared/utils/responsive';
+import { hp, wp } from '../../../../shared/utils/responsive';
+import { Colors } from '../../../../app/constants/colors';
+import { FONT_FAMILY } from '../../../../app/constants/typography';
+import { globalStyles } from '../../../../shared/ui/styles/globalStyles';
+import { Check, Plus } from '../../../../assets/icons';
 
 const Step1_YourIdea: React.FC<StepProps> = ({ data, onChange }) => {
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [customOption, setCustomOption] = useState('');
 
   const businessTypes = [
-    { id: 'agriculture', label: 'Agriculture', icon: Sprout },
-    { id: 'retail', label: 'Retail', icon: ShoppingBag },
+    { id: 'agriculture', label: 'Agriculture / Farming', icon: Sprout },
     { id: 'food', label: 'Food & Catering', icon: UtensilsCrossed },
+    { id: 'Retail', label: 'Retail / Shop', icon: UtensilsCrossed },
     { id: 'transportation', label: 'Transportation', icon: Car },
-    { id: 'manufacturing', label: 'Manufacturing', icon: Factory },
+    { id: 'manufacturing', label: 'Manufacturing / Production', icon: Factory },
     { id: 'technology', label: 'Technology', icon: Cpu },
-    { id: 'education', label: 'Education', icon: GraduationCap },
-    { id: 'healthcare', label: 'Healthcare', icon: Heart },
-    { id: 'construction', label: 'Construction', icon: HardHat },
+    {
+      id: 'Construction',
+      label: 'Construction / Building',
+      icon: GraduationCap,
+    },
+    { id: 'Beauty', label: 'Beauty & Hair', icon: Heart },
+    { id: 'Clothing', label: 'Clothing & Sewing', icon: HardHat },
     { id: 'creative', label: 'Creative Services', icon: Palette },
-    { id: 'social', label: 'Social impact', icon: Users },
+    { id: 'Cleaning', label: 'Cleaning Services', icon: Users },
+    { id: 'Repairs', label: 'Repairs & Maintenance', icon: Users },
+    { id: 'Education', label: 'Education / Training', icon: Users },
+    { id: 'Healthcare', label: 'Healthcare', icon: Users },
+    { id: 'Others', label: 'Other', icon: Users },
   ];
 
+  // Multi-select handler
   const handleSelectOption = (optionId: string, optionLabel: string) => {
     if (showCustomInput) {
       setShowCustomInput(false);
       setCustomOption('');
     }
 
+    // Get current selected IDs array
+    const currentSelectedIds = data.selectedBusinessTypeIds || [];
+    const currentSelectedLabels = data.businessTypes || [];
+
+    let newSelectedIds: string[];
+    let newSelectedLabels: string[];
+
+    if (currentSelectedIds.includes(optionId)) {
+      // Remove if already selected
+      newSelectedIds = currentSelectedIds.filter(id => id !== optionId);
+      newSelectedLabels = currentSelectedLabels.filter(
+        (label: string) => label !== optionLabel,
+      );
+    } else {
+      // Add if not selected
+      newSelectedIds = [...currentSelectedIds, optionId];
+      newSelectedLabels = [...currentSelectedLabels, optionLabel];
+    }
+
     onChange({
-      businessType: optionLabel,
-      selectedBusinessTypeId: optionId,
+      selectedBusinessTypeIds: newSelectedIds,
+      businessTypes: newSelectedLabels,
     });
   };
 
   const handleAddCustomOption = () => {
     setShowCustomInput(true);
-    onChange({
-      businessType: '',
-      selectedBusinessTypeId: '',
-    });
+    // Don't clear existing selections when adding custom option
   };
 
   const handleSaveCustomOption = () => {
     if (customOption.trim()) {
+      const currentSelectedIds = data.selectedBusinessTypeIds || [];
+      const currentSelectedLabels = data.businessTypes || [];
+
       onChange({
-        businessType: customOption.trim(),
-        selectedBusinessTypeId: 'custom',
+        selectedBusinessTypeIds: [...currentSelectedIds, 'custom'],
+        businessTypes: [...currentSelectedLabels, customOption.trim()],
       });
       setShowCustomInput(false);
+      setCustomOption('');
     }
   };
 
   const isOptionSelected = (optionId: string) => {
-    return data.selectedBusinessTypeId === optionId;
+    return (data.selectedBusinessTypeIds || []).includes(optionId);
   };
 
   return (
     <ScrollView
-      style={styles.container}
+      style={globalStyles.container}
       showsVerticalScrollIndicator={false}
       contentContainerStyle={styles.contentContainer}
     >
-      <AuthHeader
-        title="Tell Us About Your Idea"
-        subtitle="What kind of business do you want to start"
-      />
+      {/* <AuthHeader
+        title={'What Type Of Business\nDo You Run?'}
+        subtitle="Select the category that fits best."
+      /> */}
 
-      {/* Options Grid - 2 columns as per Figma */}
       <View style={styles.optionsGrid}>
-        {businessTypes.map(type => {
+        {businessTypes?.map(type => {
           const isSelected = isOptionSelected(type.id);
 
           return (
-          <TouchableOpacity
-  key={type.id}
-  style={[
-    styles.optionCard,
-    isSelected && styles.optionCardSelected,
-  ]}
-  onPress={() => handleSelectOption(type.id, type.label)}
->
-  <Text
-    style={[
-      styles.optionLabel,
-      isSelected && styles.optionLabelSelected,
-    ]}
-    numberOfLines={2}
-  >
-    {type.label}
-  </Text>
+            <TouchableOpacity
+              key={type.id}
+              style={[
+                styles.optionCard,
+                isSelected && styles.optionCardSelected,
+              ]}
+              onPress={() => handleSelectOption(type.id, type.label)}
+              activeOpacity={0.7}
+            >
+              {!isSelected ? (
+                <Plus height={15} width={15} style={{ marginRight: 5 }} />
+              ) : (
+                <Check height={15} width={15} style={{ marginRight: 5 }} />
+              )}
 
-  <View style={styles.iconContainer}>
-    <Text style={styles.iconText}>
-      {isSelected ? '✓' : '+'}
-    </Text>
-  </View>
-</TouchableOpacity>
+              <Text
+                style={[
+                  styles.optionLabel,
+                  isSelected && styles.optionLabelSelected,
+                ]}
+                numberOfLines={2}
+              >
+                {type.label}
+              </Text>
+            </TouchableOpacity>
           );
         })}
       </View>
@@ -128,69 +160,40 @@ const Step1_YourIdea: React.FC<StepProps> = ({ data, onChange }) => {
 export default Step1_YourIdea;
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-  },
   contentContainer: {
-    paddingBottom: 30,
+    paddingBottom: hp(4),
   },
-
   optionsGrid: {
-  flexDirection: 'row',
-  flexWrap: 'wrap',
-  gap: wp(2.5),
-  marginTop: hp(2),
-},
-
- optionCard: {
-  width: '31%',
-  backgroundColor: '#F5F5F5',
-  borderRadius: wp(4),
-  paddingVertical: hp(1.2), // decrease height
-  paddingHorizontal: wp(2.5),
-  minHeight: hp(5.5),
-
-  flexDirection: 'row',
-  alignItems: 'center',
-
-  marginBottom: hp(1),
-},
-
-  optionCardSelected: {
-    backgroundColor: '#000',
-  },
-
-  optionLabel: {
-    fontSize: 13,
-    color: '#000',
-    flex: 1,
-  },
-
-  optionLabelSelected: {
-    color: '#fff',
-  },
-
-  iconContainer: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    backgroundColor: '#fff',
-    justifyContent: 'center',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
+    marginHorizontal: -wp(1.5),
   },
-
-  iconContainerSelected: {
-    backgroundColor: '#fff',
+  optionCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.lightgrey,
+    borderRadius: wp(10),
+    paddingVertical: hp(1),
+    paddingHorizontal: wp(3.5),
+    marginHorizontal: wp(1.5),
+    marginBottom: hp(1.5),
+    alignSelf: 'flex-start',
   },
-
+  optionCardSelected: {
+    backgroundColor: Colors.title,
+  },
   iconText: {
-    fontSize: 16,
-    color: '#000',
-    fontWeight: '600',
+    fontSize: wp(4),
+    marginRight: 5,
   },
-
-  iconTextSelected: {
-    color: '#000',
+  optionLabel: {
+    fontSize: wp(3),
+    color: Colors.title,
+    flexShrink: 1,
+    fontFamily: FONT_FAMILY.REGULAR,
+  },
+  optionLabelSelected: {
+    color: Colors.appBackground,
   },
 });

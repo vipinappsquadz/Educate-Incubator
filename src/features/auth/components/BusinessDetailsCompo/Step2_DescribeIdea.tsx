@@ -1,32 +1,66 @@
 // steps/Step2_DescribeIdea.tsx
-import { StyleSheet, View, Text, TextInput } from 'react-native';
-import React from 'react';
+import { StyleSheet, View } from 'react-native';
+import React, { useState } from 'react';
 import { StepProps } from '../../types/business.types';
+import AuthHeader from '../../../../shared/components/AppHeader/AuthHeader';
+import AppInput from '../../../../shared/ui/Input/AppInput';
+import { FONT_FAMILY } from '../../../../app/constants/typography';
+import { hp } from '../../../../shared/utils/responsive';
+import RadioLineSelection from './RadioLineSelection'; // Make sure this path is correct
+import { globalStyles } from '../../../../shared/ui/styles/globalStyles';
 
 const Step2_DescribeIdea: React.FC<StepProps> = ({ data, onChange }) => {
+  const [selectedYears, setSelectedYears] = useState<string>(
+    data.businessYears || '',
+  );
+
+  const yearsOptions = [
+    { id: '0-1', label: 'No Experience Yet' },
+    { id: '1-3', label: 'I Have Some Skills But Never Ran A Business' },
+    { id: '3-5', label: 'I Have Tried Before But Stopped' },
+    { id: '5-10', label: 'I Have Worked For Someone In This Field' },
+    { id: '10+', label: 'If yes, tell us more: (optional)' },
+  ];
+
+  const handleYearSelect = (yearId: string) => {
+    setSelectedYears(yearId);
+    onChange({ businessYears: yearId });
+  };
+
   return (
-    <View>
-      <Text style={styles.title}>Describe your idea in detail 📝</Text>
-      <Text style={styles.subtitle}>Help us understand your vision better</Text>
-      
-      <TextInput
-        style={styles.textArea}
-        placeholder="Provide a detailed description of your idea, how it works, and what problem it solves..."
-        value={data.ideaDescription}
-        onChangeText={(text) => onChange({ ideaDescription: text })}
-        multiline
-        numberOfLines={8}
-        placeholderTextColor="#999"
+    <View style={globalStyles.container}>
+      {/* <AuthHeader
+        title={'Tell Us About Your Business'}
+        subtitle="Share details about what you do and sell."
+      /> */}
+
+      <AppInput
+        label="Business Name (Optional)"
+        placeholder="Ex: Diana's Boutique"
+        value={data.businessName || ''}
+        onChangeText={(text: string) => onChange({ businessName: text })}
       />
-      
-      <Text style={styles.label}>Key features (comma separated):</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="E.g., personalized learning, AI tutor, progress tracking"
-        value={data.keyFeatures}
-        onChangeText={(text) => onChange({ keyFeatures: text })}
-        placeholderTextColor="#999"
+
+      <AppInput
+        label="What do you sell or do?"
+        placeholder="Ex: Women's clothing and accessories"
+        value={data?.businessDescription || ''}
+        onChangeText={(text: string) => onChange({ businessDescription: text })}
       />
+
+      {/* Years of Experience Section */}
+      <View style={styles.yearsSection}>
+        <AuthHeader
+          title={'How Many Years Have You Been Running'}
+          font={FONT_FAMILY.MEDIUM}
+        />
+      </View>
+      <RadioLineSelection
+          options={yearsOptions}
+          selectedValue={selectedYears}
+          onSelect={handleYearSelect}
+          containerStyle={styles.radioContainer}
+        />
     </View>
   );
 };
@@ -34,41 +68,10 @@ const Step2_DescribeIdea: React.FC<StepProps> = ({ data, onChange }) => {
 export default Step2_DescribeIdea;
 
 const styles = StyleSheet.create({
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 10,
-    color: '#333',
+  yearsSection: {
+    marginTop: hp(1),
   },
-  subtitle: {
-    fontSize: 16,
-    color: '#666',
-    marginBottom: 30,
-  },
-  textArea: {
-    borderWidth: 1,
-    borderColor: '#ddd',
-    borderRadius: 12,
-    padding: 15,
-    fontSize: 16,
-    minHeight: 150,
-    textAlignVertical: 'top',
-    marginBottom: 20,
-    backgroundColor: '#f9f9f9',
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: '#ddd',
-    borderRadius: 12,
-    padding: 15,
-    fontSize: 16,
-    marginBottom: 15,
-    backgroundColor: '#f9f9f9',
-  },
-  label: {
-    fontSize: 14,
-    fontWeight: '600',
-    marginBottom: 8,
-    color: '#555',
+  radioContainer: {
+    marginTop: -hp(2),
   },
 });

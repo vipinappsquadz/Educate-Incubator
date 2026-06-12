@@ -16,3 +16,8 @@ export { default as Investor } from './AuthIcons/Investor.svg';
 export { default as Partner } from './AuthIcons/Partner.svg';
 
 export { default as FaceId } from './AuthIcons/FaceId.svg';
+
+////steps icons
+export { default as Plus } from './AuthIcons/BusinessStepsIcons/Plus.svg';
+export { default as Check } from './AuthIcons/BusinessStepsIcons/Check.svg';
+export { default as Media } from './AuthIcons/BusinessStepsIcons/Media.svg'

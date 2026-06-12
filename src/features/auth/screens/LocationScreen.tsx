@@ -14,7 +14,7 @@ type Props = NativeStackScreenProps<AuthStackParamList, 'LocationScreen'>;
 const LocationScreen = ({ navigation }: Props) => {
   return (
     <View style={globalStyles.screenContainer}>
-      <ArrowBack onPress={() => {}} />
+      <ArrowBack onPress={() => navigation.goBack()} />
       <AuthHeader
         title="Where Are You Located?"
         subtitle="This helps people near you find your business."

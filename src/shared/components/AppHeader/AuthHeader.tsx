@@ -4,21 +4,19 @@ import { StyleSheet, Text, View } from 'react-native';
 import { hp, wp } from '../../utils/responsive';
 import { FONT_FAMILY } from '../../../app/constants/typography';
 import { Colors } from '../../../app/constants/colors';
-import ArrowBack from './ArrowBack';
 
 type Props = {
   title: string;
   subtitle?: string;
+  font?: string;
 };
 
-const AuthHeader = ({ title, subtitle }: Props) => {
+const AuthHeader = ({ title, subtitle, font = FONT_FAMILY?.BOLD }: Props) => {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>{title}</Text>
+      <Text style={[styles.title, { fontFamily: font }]} >{title}</Text>
 
-      {subtitle ? (
-        <Text style={styles.subtitle}>{subtitle}</Text>
-      ) : null}
+      {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
     </View>
   );
 };
@@ -33,13 +31,13 @@ const styles = StyleSheet.create({
 
   title: {
     fontSize: wp('6%'),
-    fontFamily: FONT_FAMILY?.SEMI_BOLD,
+
     color: Colors.title,
     marginBottom: hp('1%'),
   },
 
   subtitle: {
-    fontSize: wp('4%'),
+    fontSize: wp('3.8%'),
     fontFamily: FONT_FAMILY?.REGULAR || 'System',
     color: Colors.subtitle,
     lineHeight: hp(2.7),
