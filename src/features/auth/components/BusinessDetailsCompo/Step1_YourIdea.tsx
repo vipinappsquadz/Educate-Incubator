@@ -28,31 +28,9 @@ import { FONT_FAMILY } from '../../../../app/constants/typography';
 import { globalStyles } from '../../../../shared/ui/styles/globalStyles';
 import { Check, Plus } from '../../../../assets/icons';
 
-const Step1_YourIdea: React.FC<StepProps> = ({ data, onChange }) => {
+const Step1_YourIdea: React.FC<StepProps> = ({ data, onChange,contentData }) => {
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [customOption, setCustomOption] = useState('');
-
-  const businessTypes = [
-    { id: 'agriculture', label: 'Agriculture / Farming', icon: Sprout },
-    { id: 'food', label: 'Food & Catering', icon: UtensilsCrossed },
-    { id: 'Retail', label: 'Retail / Shop', icon: UtensilsCrossed },
-    { id: 'transportation', label: 'Transportation', icon: Car },
-    { id: 'manufacturing', label: 'Manufacturing / Production', icon: Factory },
-    { id: 'technology', label: 'Technology', icon: Cpu },
-    {
-      id: 'Construction',
-      label: 'Construction / Building',
-      icon: GraduationCap,
-    },
-    { id: 'Beauty', label: 'Beauty & Hair', icon: Heart },
-    { id: 'Clothing', label: 'Clothing & Sewing', icon: HardHat },
-    { id: 'creative', label: 'Creative Services', icon: Palette },
-    { id: 'Cleaning', label: 'Cleaning Services', icon: Users },
-    { id: 'Repairs', label: 'Repairs & Maintenance', icon: Users },
-    { id: 'Education', label: 'Education / Training', icon: Users },
-    { id: 'Healthcare', label: 'Healthcare', icon: Users },
-    { id: 'Others', label: 'Other', icon: Users },
-  ];
 
   // Multi-select handler
   const handleSelectOption = (optionId: string, optionLabel: string) => {
@@ -121,9 +99,8 @@ const Step1_YourIdea: React.FC<StepProps> = ({ data, onChange }) => {
       /> */}
 
       <View style={styles.optionsGrid}>
-        {businessTypes?.map(type => {
+        {contentData?.map((type:any) => {
           const isSelected = isOptionSelected(type.id);
-
           return (
             <TouchableOpacity
               key={type.id}

@@ -7,7 +7,7 @@ import RadioLineSelection from './RadioLineSelection';
 import { globalStyles } from '../../../../shared/ui/styles/globalStyles';
 import { hp } from '../../../../shared/utils/responsive';
 
-const Step6_OperateFrom: React.FC<StepProps> = ({ data, onChange }) => {
+const Step6_OperateFrom: React.FC<StepProps> = ({ data, onChange,contentData }) => {
   const [selectedOptions, setSelectedOptions] = useState<string[]>(
     data.businessGrowthNeeds || []
   );
@@ -59,7 +59,7 @@ const Step6_OperateFrom: React.FC<StepProps> = ({ data, onChange }) => {
       /> */}
 
       <RadioLineSelection
-        options={growthOptions}
+        options={contentData}
         selectedValues={selectedOptions}
         onSelect={handleSelect}
         multiSelect={true}

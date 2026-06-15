@@ -8,8 +8,22 @@ import { FONT_FAMILY } from '../../../../app/constants/typography';
 import { hp } from '../../../../shared/utils/responsive';
 import RadioLineSelection from './RadioLineSelection'; // Make sure this path is correct
 import { globalStyles } from '../../../../shared/ui/styles/globalStyles';
+import checkRole from '../checkRole';
 
-const Step2_DescribeIdea: React.FC<StepProps> = ({ data, onChange }) => {
+const Step2_DescribeIdea: React.FC<StepProps> = ({
+  data,
+  onChange,
+  contentData,
+}) => {
+  const role = contentData?.[0]?.type;
+  const {
+    isNewEntrepreneur,
+    isMentor,
+    isInvestor,
+    isPartner,
+    isSmallBusinessOwner,
+  } = checkRole(role);
+
   const [selectedYears, setSelectedYears] = useState<string>(
     data.businessYears || '',
   );
@@ -27,40 +41,43 @@ const Step2_DescribeIdea: React.FC<StepProps> = ({ data, onChange }) => {
     onChange({ businessYears: yearId });
   };
 
+
   return (
     <View style={globalStyles.container}>
-      {/* <AuthHeader
-        title={'Tell Us About Your Business'}
-        subtitle="Share details about what you do and sell."
-      /> */}
-
       <AppInput
-        label="Business Name (Optional)"
+        label={!isNewEntrepreneur ? 'Business Name (Optional)' : ''}
         placeholder="Ex: Diana's Boutique"
-        value={data.businessName || ''}
+        value={data?.businessName || ''}
+        isDescription={isNewEntrepreneur}
+        numberOfLines={6}
         onChangeText={(text: string) => onChange({ businessName: text })}
       />
 
-      <AppInput
-        label="What do you sell or do?"
-        placeholder="Ex: Women's clothing and accessories"
-        value={data?.businessDescription || ''}
-        onChangeText={(text: string) => onChange({ businessDescription: text })}
-      />
+      {!isNewEntrepreneur && (
+        <>
+          <AppInput
+            label="What do you sell or do?"
+            placeholder="Ex: Women's clothing and accessories"
+            value={data?.businessDescription || ''}
+            onChangeText={(text: string) =>
+              onChange({ businessDescription: text })
+            }
+          />
 
-      {/* Years of Experience Section */}
-      <View style={styles.yearsSection}>
-        <AuthHeader
-          title={'How Many Years Have You Been Running'}
-          font={FONT_FAMILY.MEDIUM}
-        />
-      </View>
-      <RadioLineSelection
-          options={yearsOptions}
-          selectedValue={selectedYears}
-          onSelect={handleYearSelect}
-          containerStyle={styles.radioContainer}
-        />
+          <View style={styles.yearsSection}>
+            <AuthHeader
+              title={'How Many Years Have You Been Running'}
+              font={FONT_FAMILY.MEDIUM}
+            />
+          </View>
+          <RadioLineSelection
+            options={yearsOptions}
+            selectedValue={selectedYears}
+            onSelect={handleYearSelect}
+            containerStyle={styles.radioContainer}
+          />
+        </>
+      )}
     </View>
   );
 };

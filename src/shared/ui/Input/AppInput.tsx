@@ -15,22 +15,33 @@ import { Colors } from '../../../app/constants/colors';
 type Props = TextInputProps & {
   label?: string;
   isPhone?: boolean;
+  isDescription?: boolean;
   countryCode?: string;
   flag?: any;
+  descriptionHeight?: number;
 };
 
 const AppInput = ({
   label,
   isPhone = false,
+  isDescription = false,
   countryCode = '+91',
   flag,
+  descriptionHeight = hp('8%'),
   ...props
 }: Props) => {
   return (
     <View style={styles.container}>
       {label ? <Text style={styles.label}>{label}</Text> : null}
 
-      <View style={styles.inputContainer}>
+      <View
+        style={[
+          styles.inputContainer,
+          isDescription && styles.descriptionContainer,
+          isPhone && styles.phoneContainer,
+          { borderRadius: isDescription ? wp(3) : wp(20) },
+        ]}
+      >
         {isPhone && (
           <>
             <View style={styles.phoneLeftContainer}>
@@ -46,7 +57,15 @@ const AppInput = ({
         <TextInput
           placeholderTextColor={Colors.placeholder}
           {...props}
-          style={[styles.input, isPhone && styles.phoneInput, props.style]}
+          multiline={isDescription}
+          textAlignVertical={isDescription ? 'top' : 'center'}
+          style={[
+            styles.input,
+            isPhone && styles.phoneInput,
+            isDescription && styles.descriptionInput,
+            isDescription && { minHeight: descriptionHeight },
+            props.style,
+          ]}
         />
       </View>
     </View>
@@ -72,10 +91,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: wp(20),
+
     backgroundColor: Colors.appBackground,
     height: hp('6%'),
     paddingHorizontal: wp('3.5%'),
+  },
+
+  phoneContainer: {
+    height: hp('6%'),
+  },
+
+  descriptionContainer: {
+    height: 'auto',
+    minHeight: hp('12%'),
+    alignItems: 'flex-start',
+    paddingVertical: hp('1.5%'),
+    marginTop: -hp(1.5),
   },
 
   phoneLeftContainer: {
@@ -98,7 +129,7 @@ const styles = StyleSheet.create({
 
   divider: {
     width: 1.5,
-    height: hp('6%'),
+    height: hp('4%'),
     backgroundColor: Colors.border,
     marginHorizontal: wp('3%'),
   },
@@ -113,5 +144,11 @@ const styles = StyleSheet.create({
 
   phoneInput: {
     paddingLeft: 0,
+  },
+
+  descriptionInput: {
+    textAlignVertical: 'top',
+    paddingTop: 0,
+    paddingBottom: 0,
   },
 });

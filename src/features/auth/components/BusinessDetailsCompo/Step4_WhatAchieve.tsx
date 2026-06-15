@@ -6,7 +6,7 @@ import AuthHeader from '../../../../shared/components/AppHeader/AuthHeader';
 import { hp } from '../../../../shared/utils/responsive';
 import RadioLineSelection from './RadioLineSelection'; // Import the reusable component
 
-const Step4_WhatAchieve: React.FC<StepProps> = ({ data, onChange }) => {
+const Step4_WhatAchieve: React.FC<StepProps> = ({ data, onChange,contentData }) => {
   const [selectedOption, setSelectedOption] = useState<string>(data.teamSize || '');
 
   const teamOptions = [
@@ -30,7 +30,7 @@ const Step4_WhatAchieve: React.FC<StepProps> = ({ data, onChange }) => {
       /> */}
 
       <RadioLineSelection
-        options={teamOptions}
+        options={contentData}
         selectedValue={selectedOption}
         onSelect={handleSelect}
         containerStyle={styles.radioContainer}

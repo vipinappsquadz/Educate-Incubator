@@ -7,7 +7,7 @@ import RadioLineSelection from './RadioLineSelection';
 import { globalStyles } from '../../../../shared/ui/styles/globalStyles';
 import { hp } from '../../../../shared/utils/responsive';
 
-const Step5_ShowWork: React.FC<StepProps> = ({ data, onChange }) => {
+const Step5_ShowWork: React.FC<StepProps> = ({ data, onChange,contentData }) => {
   const [selectedOption, setSelectedOption] = useState<string>(data.projectStage || '');
 
   const options = [
@@ -32,7 +32,7 @@ const Step5_ShowWork: React.FC<StepProps> = ({ data, onChange }) => {
       /> */}
 
       <RadioLineSelection
-        options={options}
+        options={contentData}
         selectedValue={selectedOption}
         onSelect={handleSelect}
         containerStyle={{marginTop: -hp(1),}}

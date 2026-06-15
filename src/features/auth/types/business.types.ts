@@ -154,4 +154,5 @@ export interface BusinessFormData {
 export interface StepProps {
   data: BusinessFormData;
   onChange: (newData: Partial<BusinessFormData>) => void;
+  contentData:any;
 }
