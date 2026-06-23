@@ -21,3 +21,24 @@ export { default as FaceId } from './AuthIcons/FaceId.svg';
 export { default as Plus } from './AuthIcons/BusinessStepsIcons/Plus.svg';
 export { default as Check } from './AuthIcons/BusinessStepsIcons/Check.svg';
 export { default as Media } from './AuthIcons/BusinessStepsIcons/Media.svg'
+
+
+/////tabs icons
+
+export { default as ChatActive } from './TabsIcons/ChatActive.svg'
+export { default as ChatInActive } from './TabsIcons/ChatInActive.svg'
+export { default as NetworkActive } from './TabsIcons/NetworkActive.svg'
+export { default as NetworkInActive } from './TabsIcons/NetworkInActive.svg'
+export { default as DiscoverActive } from './TabsIcons/DiscoverActive.svg'
+export { default as DiscoverInActive } from './TabsIcons/DiscoverInActive.svg'
+export { default as UserActive } from './TabsIcons/UserActive.svg'
+export { default as UserInActive } from './TabsIcons/UserInActive.svg'
+export { default as HomeActive } from './TabsIcons/HomeActive.svg'
+export { default as HomeInActive } from './TabsIcons/HomeInActive.svg'
+
+//// home icons
+export { default as NotiBell } from './HomeIcons/NotiBell.svg'
+export { default as HomeLogo } from './HomeIcons/HomeLogo.svg'
+
+///network
+export { default as Verified } from './NetworksIcons/Verified.svg'

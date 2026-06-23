@@ -18,6 +18,7 @@ import Step13_AnyExp from './Step13_AnyExp';
 interface DynamicStepRendererProps extends StepProps {
   componentName: string;
   contentData: [];
+  
 }
 
 const DynamicStepRenderer: React.FC<DynamicStepRendererProps> = ({

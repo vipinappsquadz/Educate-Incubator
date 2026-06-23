@@ -1,3 +1,5 @@
+import { UserRole } from "../../features/auth/redux/slices/role/roleSlice";
+
 export type RootStackParamList = {
   AuthNavigator: undefined;
   MainTabs: undefined;
@@ -13,7 +15,10 @@ export type AuthStackParamList = {
   LocationScreen:undefined;
   AddPhotoScreen:undefined;
   AllowFaceId:undefined;
-  BusinessDetails:undefined;
+  BusinessDetails: {
+  userRole?: UserRole;
+  userId?: string;
+};
 };
 
 export type HomeStackParamList = {

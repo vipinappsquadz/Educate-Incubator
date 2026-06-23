@@ -3,8 +3,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { NavigationContainer } from '@react-navigation/native';
 
 import SplashScreen from '../../features/auth/screens/SplashScreen';
-import AuthNavigator from './AuthNavigator';
-import MainTabs from './MainTabs';
+import AuthNavigator from './auth/AuthNavigator';
+import MainTabs from './tabs/MainTabs';
 
 const Stack = createNativeStackNavigator();
 

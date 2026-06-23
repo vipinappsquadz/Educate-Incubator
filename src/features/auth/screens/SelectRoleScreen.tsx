@@ -156,7 +156,11 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React, { useState } from 'react';
 import { useAppDispatch } from '../../../app/hooks/useAppDispatch';
 import { setRole } from '../redux/slices/role/roleSlice';
-import { initializeStepsByRole, resetSteps, setSteps } from '../redux/slices/steps/stepsSlice';
+import {
+  initializeStepsByRole,
+  resetSteps,
+  setSteps,
+} from '../redux/slices/steps/stepsSlice';
 import { resetBusinessData } from '../redux/slices/business/businessSlice';
 import { globalStyles } from '../../../shared/ui/styles/globalStyles';
 import ArrowBack from '../../../shared/components/AppHeader/ArrowBack';
@@ -232,30 +236,31 @@ const SelectRoleScreen = ({ navigation }: NavigationProps) => {
   //   if (selectedRole) {
   //     // Reset any existing business data
   //     dispatch(resetBusinessData());
-      
+
   //     // Set the role in Redux
   //     dispatch(setRole(selectedRole as any));
-      
+
   //     // Get the steps for this role (full step objects)
   //     const roleSteps = ROLE_STEPS_CONFIG[selectedRole as keyof typeof ROLE_STEPS_CONFIG]?.steps || [];
-      
+
   //     // Store the full step objects in Redux
   //     dispatch(setSteps(roleSteps));
-      
+
   //     // Navigate to BusinessDetails
   //     navigation.navigate('BusinessDetails');
   //   }
   // };
 
-// screens/SelectRoleScreen.tsx (Updated navigation)
-const handleContinue = () => {
-  if (selectedRole) {
-    dispatch(resetBusinessData());
-    dispatch(setRole(selectedRole as any));
-    dispatch(initializeStepsByRole(selectedRole)); // Initialize steps based on role
-    navigation.navigate('BusinessDetails', { userRole: selectedRole });
-  }
-};
+  // screens/SelectRoleScreen.tsx (Updated navigation)
+  const handleContinue = () => {
+    if (selectedRole) {
+      dispatch(resetBusinessData());
+      dispatch(setRole(selectedRole as any));
+      dispatch(initializeStepsByRole(selectedRole));
+      //navigation.navigate('BusinessDetails', { userRole: selectedRole });
+      navigation.navigate('LocationScreen');
+    }
+  };
 
   return (
     <View style={globalStyles.screenContainer}>
@@ -289,7 +294,7 @@ const handleContinue = () => {
           </TouchableOpacity>
         ))}
       </View>
-      
+
       <View style={{ paddingBottom: hp(2) }}>
         <AppButton
           title="Continue"

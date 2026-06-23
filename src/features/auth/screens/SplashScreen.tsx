@@ -31,7 +31,7 @@ const SplashScreen = ({ navigation }: any) => {
 
       await new Promise(resolve => setTimeout(() => resolve(true), 3000));
 
-      const token = false;
+      const token = true;
 
       navigation.replace(token ? 'MainTabs' : 'Auth');
     } catch (error) {

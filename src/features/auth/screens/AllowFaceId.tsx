@@ -24,7 +24,7 @@ const AllowFaceId = ({ navigation }: NavigationProps) => {
   const [showWelcome, setShowWelcome] = useState(true);
 
   const handleAllow = async () => {
-   navigation.navigate('BusinessDetails')
+   navigation.navigate('BusinessDetails',{})
     const isAuthenticated = await biometricService.authenticate(
       'Unlock with Face ID',
     );

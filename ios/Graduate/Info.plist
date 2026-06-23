@@ -8,23 +8,16 @@
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
 	<string>Graduate</string>
-
-<key>NSFaceIDUsageDescription</key>
-<string>Use Face ID to securely access your account.</string>
-
-<key>NSPhotoLibraryUsageDescription</key>
-<string>We need access to your photos.</string>
-
-<key>NSPhotoLibraryAddUsageDescription</key>
-<string>We need access to save photos.</string>
-
-<key>NSCameraUsageDescription</key>
-<string>We need access to your camera.</string>
-
-<key>NSMicrophoneUsageDescription</key>
-<string>We need access to your microphone for videos.</string>
-
-
+	<key>NSFaceIDUsageDescription</key>
+	<string>Use Face ID to securely access your account.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>We need access to your photos.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>We need access to save photos.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>We need access to your camera.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>We need access to your microphone for videos.</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -93,6 +86,11 @@
 		<string>InterTight-ExtraLight.ttf</string>
 		<string>InterTight-ThinItalic.ttf</string>
 		<string>InterTight-BoldItalic.ttf</string>
+		<string>HelveticaNeue-Medium.otf</string>
+		<string>HelveticaNeue-Bold.otf</string>
+		<string>HelveticaNeueThin.otf</string>
+		<string>HelveticaNeueUltraLight.otf</string>
+		<string>HelveticaNeueLight.otf</string>
 	</array>
 </dict>
 </plist>

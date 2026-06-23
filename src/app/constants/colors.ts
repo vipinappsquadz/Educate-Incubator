@@ -5,7 +5,12 @@ export const Colors = {
   black: '#000000',
   transparent: 'transparent',
   appBackground:"#FFFFFF",
-  
+  tabtitle:'#080E2B',
+  tabinactive:'#808898',
+  tabborder:'#C3D5DD',
+  homebackground:"#F3F4F6",
+  borderColor:"#E5E8E9",
+  cardborder:'#B59131',
   // Background colors
   background: {
     primary: '#000000',
@@ -13,7 +18,9 @@ export const Colors = {
     blurTint: 'hsla(0, 0%, 0%, 0.75)',
     glassTint: 'rgba(255,255,255,0.06)',
   },
-  
+
+  danger:'#FF3B30',
+  orange:"#F5B82E",
   // Button colors
   button: {
     skip: {

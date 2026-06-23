@@ -7,7 +7,10 @@ export const globalStyles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.appBackground,
   },
-
+  appcontainer: {
+    flex: 1,
+    backgroundColor: Colors.homebackground,
+  },
   screenPadding: {
     paddingHorizontal: wp('4%'),
   },
@@ -26,12 +29,12 @@ export const globalStyles = StyleSheet.create({
     marginBottom: wp(2),
     width: wp(100),
     marginLeft: -wp(4),
-    backgroundColor:Colors.placeholder,
-    height:hp(.05)
+    backgroundColor: Colors.placeholder,
+    height: hp(0.05),
   },
-  center:{
-    flex:1,
-    justifyContent:"center",
-    alignItems:"center"
-  }
+  center: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 });

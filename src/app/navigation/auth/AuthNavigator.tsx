@@ -1,19 +1,19 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import LoginScreen from '../../features/auth/screens/LoginScreen';
-import SignupScreen from '../../features/auth/screens/SignupScreen';
-import OnboardingScreen from '../../features/auth/screens/OnboardingScreen';
-import OtpScreen from '../../features/auth/screens/OtpScreen';
+import LoginScreen from '../../../features/auth/screens/LoginScreen';
+import SignupScreen from '../../../features/auth/screens/SignupScreen';
+import OnboardingScreen from '../../../features/auth/screens/OnboardingScreen';
+import OtpScreen from '../../../features/auth/screens/OtpScreen';
 
-import { AuthStackParamList } from './types';
-import { ROUTES } from './routes';
-import DetailsScreen from '../../features/auth/screens/DetailsScreen';
-import SelectRoleScreen from '../../features/auth/screens/SelectRoleScreen';
-import LocationScreen from '../../features/auth/screens/LocationScreen';
-import AddPhotoScreen from '../../features/auth/screens/AddPhotoScreen';
-import AllowFaceId from '../../features/auth/screens/AllowFaceId';
-import BusinessDetails from '../../features/auth/screens/BusinessDetails';
+import { AuthStackParamList } from '../types';
+import { ROUTES } from '../routes';
+import DetailsScreen from '../../../features/auth/screens/DetailsScreen';
+import SelectRoleScreen from '../../../features/auth/screens/SelectRoleScreen';
+import LocationScreen from '../../../features/auth/screens/LocationScreen';
+import AddPhotoScreen from '../../../features/auth/screens/AddPhotoScreen';
+import AllowFaceId from '../../../features/auth/screens/AllowFaceId';
+import BusinessDetails from '../../../features/auth/screens/BusinessDetails';
 
 const Stack = createNativeStackNavigator<AuthStackParamList>();
 

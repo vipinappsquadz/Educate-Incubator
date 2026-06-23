@@ -1,14 +1,13 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-
-import HomeScreen from '../../features/Entrepreneur/home/screens/HomeScreen';
+import Home from '../../../features/SharedScreens/Home/Home';
 
 const Stack = createNativeStackNavigator();
 
 const HomeStack = () => {
   return (
-    <Stack.Navigator>
-      <Stack.Screen name="Home" component={HomeScreen} />
+    <Stack.Navigator screenOptions={{headerShown:false}}>
+      <Stack.Screen name="Home" component={Home} />
     </Stack.Navigator>
   );
 };
