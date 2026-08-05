@@ -12,6 +12,8 @@ import { hp, wp } from '../../../../shared/utils/responsive';
 import { FONT_FAMILY } from '../../../../app/constants/typography';
 import { ArrowLeft, Search } from 'lucide-react-native';
 
+
+
 type DiscoverHeaderProps = {
   title: string;
   navigation?: any;
@@ -97,6 +99,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILY.BOLD,
     marginBottom: hp(1.5),
     textAlign: 'center',
+    marginTop: hp(1),
   },
   searchContainer: {
     flexDirection: 'row',
@@ -106,6 +109,7 @@ const styles = StyleSheet.create({
     height: hp(5),
     borderWidth: 1,
     borderColor: Colors.tabborder || '#E5E5EA',
+    marginTop: hp(1),
   },
   searchIcon: {
     marginRight: wp(2),

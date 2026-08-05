@@ -1,50 +1,56 @@
-import { StyleSheet, Text, View, FlatList, TouchableOpacity, Image } from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  View,
+  FlatList,
+  TouchableOpacity,
+  Image,
+} from 'react-native';
 import React, { useState } from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors } from '../../../app/constants/colors';
 import { hp, wp } from '../../../shared/utils/responsive';
 import { FONT_FAMILY } from '../../../app/constants/typography';
 import DiscoverHeader from './components/ DiscoverHeader';
-import { Lightbulb, Users, Target, Sparkles, Rocket, TrendingUp, Zap, Star } from 'lucide-react-native';
+import { Lightbulb, Users, Target, Zap, Star } from 'lucide-react-native';
 
 // Option Data
 const optionData = [
   {
     id: '1',
-    title: 'People with Ideas',
-    subtitle: 'Start something new',
+    title: 'People With Ideas',
+    subtitle: 'Want to start something new',
     icon: Lightbulb,
     iconBg: '#FFF3E0',
     iconColor: '#F59E0B',
   },
   {
     id: '2',
-    title: 'People with Skills',
-    subtitle: 'Bring your expertise',
+    title: 'Business Owners',
+    subtitle: 'Already selling, want to grow',
     icon: Users,
     iconBg: '#E3F2FD',
     iconColor: '#2196F3',
   },
   {
     id: '3',
-    title: 'People with Funding',
-    subtitle: 'Invest in the future',
+    title: 'Mentors & Advisors',
+    subtitle: 'Experienced people who help',
     icon: Target,
     iconBg: '#E8F5E9',
     iconColor: '#4CAF50',
   },
   {
     id: '4',
-    title: 'People with Experience',
-    subtitle: 'Learn from the best',
+    title: 'Investors',
+    subtitle: 'People with money to invest',
     icon: Star,
     iconBg: '#FCE4EC',
     iconColor: '#E91E63',
   },
   {
     id: '5',
-    title: 'People with Connections',
-    subtitle: 'Expand your network',
+    title: 'Suppliers & Sourcing',
+    subtitle: 'Find good prices and deals',
     icon: Zap,
     iconBg: '#F3E5F5',
     iconColor: '#9C27B0',
@@ -65,10 +71,7 @@ const Discover = ({ navigation }: any) => {
 
     return (
       <TouchableOpacity
-        style={[
-          styles.optionCard,
-          isSelected && styles.optionCardSelected,
-        ]}
+        style={[styles.optionCard, isSelected && styles.optionCardSelected]}
         onPress={() => handleSelect(item.id)}
         activeOpacity={0.7}
       >
@@ -76,12 +79,15 @@ const Discover = ({ navigation }: any) => {
           <Icon size={wp(5)} color={item.iconColor} />
         </View>
         <View style={styles.optionTextContainer}>
-          <Text style={[styles.optionTitle, isSelected && styles.optionTitleSelected]}>
+          <Text
+            style={[
+              styles.optionTitle,
+              isSelected && styles.optionTitleSelected,
+            ]}
+          >
             {item.title}
           </Text>
-          <Text style={[styles.optionSubtitle, isSelected && styles.optionSubtitleSelected]}>
-            {item.subtitle}
-          </Text>
+          <Text style={[styles.optionSubtitle]}>{item.subtitle}</Text>
         </View>
       </TouchableOpacity>
     );
@@ -97,7 +103,7 @@ const Discover = ({ navigation }: any) => {
         showSearch={true}
       />
 
-      <View style={styles.contentContainer}>        
+      <View style={styles.contentContainer}>
         <FlatList
           data={optionData}
           renderItem={renderOptionItem}
@@ -118,12 +124,12 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.homebackground || '#F5F5F5',
   },
   contentContainer: {
-    width:wp(100),
+    width: wp(100),
     paddingHorizontal: wp(4),
-    backgroundColor:Colors.white,
-    marginTop:hp(1.5),
-    borderRadius:wp(5),
-    paddingVertical:hp(1.5)
+    backgroundColor: Colors.white,
+    marginTop: hp(1.5),
+    borderRadius: wp(5),
+    paddingVertical: hp(1.5),
   },
   sectionTitle: {
     fontSize: wp(4.5),
@@ -145,7 +151,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.tabborder || '#E5E5EA',
   },
   optionCardSelected: {
-    borderColor: Colors.brandBlue || '#4A90E2',
+    borderColor: Colors.tabinactive || '#4A90E2',
     backgroundColor: '#F0F7FF',
   },
   iconContainer: {
@@ -160,20 +166,20 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   optionTitle: {
-    fontSize: wp(4),
-    fontFamily: FONT_FAMILY.SEMI_BOLD,
+    fontSize: wp(3.8),
+    fontFamily: FONT_FAMILY.MEDIUM,
     color: Colors.title,
   },
   optionTitleSelected: {
-    color: Colors.brandBlue || '#4A90E2',
+    color: Colors.title || '#4A90E2',
   },
   optionSubtitle: {
     fontSize: wp(3.2),
     fontFamily: FONT_FAMILY.REGULAR,
-    color: Colors.subtitle,
+    color: Colors.subtitle2,
     marginTop: hp(0.2),
   },
   optionSubtitleSelected: {
-    color: Colors.brandBlue || '#4A90E2',
+    color: Colors.subtitle2 || '#4A90E2',
   },
 });
